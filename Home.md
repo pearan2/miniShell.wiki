@@ -8,3 +8,6 @@ shell 의 명령어 해석 처리 순서
 https://dbsc.tistory.com/34
 
 
+shell 명령
+
+http://attiadmin.guyweb.co.kr/linux/shell.html
