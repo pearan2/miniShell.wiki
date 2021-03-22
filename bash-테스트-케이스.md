@@ -1,5 +1,7 @@
 1. $ < temp.txt (그냥 리다이렉션만)
 => 
+
+
 처리를 하긴하는듯. temp.txt 라는 파일이 없을때는
 bash: temp.txt: No such file or directory
 라는 에러.
@@ -9,8 +11,10 @@ temp.txt 라는 파일이 있을 때는 아무 에러 없이 아무 출력없이
 
 2. ls > temp3.txt (처리 순서가 무엇이 먼저인가?)
 =>
-honlee@ubuntu:~/Desktop/miniShell/bash_test$ ls > temp3.txt
-honlee@ubuntu:~/Desktop/miniShell/bash_test$ cat temp3.txt
+
+
+ls > temp3.txt
+cat temp3.txt
 temp2.txt
 temp3.txt
 temp.txt
@@ -23,6 +27,8 @@ temp.txt
 
 3. cat < temp.txt < temptt.txt < temp3.txt 다수 stdin (리다이렉션은 언제 처리되는가?)
 => 
+
+
 가장 마지막에 있는 것을 기준으로 처리하는데, 중간에 처리를 안하는것은 또 아니다.
 왜냐하면 
 cat < temp.txt < temptt.txt < temp3.txt 이런식으로 중간에 존재하지 않는 파일을 집어넣었을 때는,
@@ -35,6 +41,8 @@ cat 을 처리하는 것으로 예상된다.
 
 4. ls > temp.txt > temp2.txt 
 => 
+
+
 이제 어느정도 리다이렉션 처리에 대해서 예상이 되는데, 우선 리다이렉션 대상이 되는 것은 모두 파일이 만들어진다.
 이후 가장 오른쪽에 있는 파일을 기준으로 들어간다.
 따라서
@@ -50,14 +58,20 @@ temp2.txt  temp.txt
 이런 상황이 된다.
 
 
+
+
 5. echo "asdfas n enfin" | grep a < temp.txt
 => 
+
+
 사실상 | 은, 앞에 처리된 명령어가 뒤 명령에 대한 stdin 으로 온다는 뜻이므로 가장 마지막에 들어온 temp.txt 을 기준으로
 처리 될 것을 예상 할 수 있다.
 
 
 6. ls > temp.txt -al
 => 
+
+
 과연 temp.txt 에는 ls 가 들어있을 것인가? ls -al 가 들어있을 것인가?
 놀랍게도
 
@@ -71,6 +85,8 @@ drwxrwxr-x 6 honlee honlee 4096 Mar 21 16:53 ..
 
 7. > temp.txt ls -al
 =>
+
+
 놀랍게도 결과는 아래와 같다.
 cat temp.txt
 total 8
@@ -82,6 +98,8 @@ drwxrwxr-x 6 honlee honlee 4096 Mar 21 16:53 ..
 
 8. < t1 cat > t5 > t6 -e < t2 > t7
 =>
+
+
 이쯤되면 슬슬 감이 잡힌다.
 cat 의 stdin 은 마지막으로  < 로 리다이렉션된 t2 일 것이고, cat 의 stdout 은 마지막으로 > 로 리다이렉션된 
 t7 일 것이다.
