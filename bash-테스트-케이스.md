@@ -1,4 +1,6 @@
 1. $ < temp.txt (그냥 리다이렉션만)
+
+
 => 
 
 
@@ -10,6 +12,8 @@ temp.txt 라는 파일이 있을 때는 아무 에러 없이 아무 출력없이
 
 
 2. ls > temp3.txt (처리 순서가 무엇이 먼저인가?)
+
+
 =>
 
 
@@ -26,6 +30,8 @@ temp.txt
 
 
 3. cat < temp.txt < temptt.txt < temp3.txt 다수 stdin (리다이렉션은 언제 처리되는가?)
+
+
 => 
 
 
@@ -40,6 +46,8 @@ cat 을 처리하는 것으로 예상된다.
 
 
 4. ls > temp.txt > temp2.txt 
+
+
 => 
 
 
@@ -61,6 +69,8 @@ temp2.txt  temp.txt
 
 
 5. echo "asdfas n enfin" | grep a < temp.txt
+
+
 => 
 
 
@@ -69,6 +79,8 @@ temp2.txt  temp.txt
 
 
 6. ls > temp.txt -al
+
+
 => 
 
 
@@ -84,6 +96,8 @@ drwxrwxr-x 6 honlee honlee 4096 Mar 21 16:53 ..
 
 
 7. > temp.txt ls -al
+
+
 =>
 
 
@@ -97,6 +111,8 @@ drwxrwxr-x 6 honlee honlee 4096 Mar 21 16:53 ..
 
 
 8. < t1 cat > t5 > t6 -e < t2 > t7
+
+
 =>
 
 
