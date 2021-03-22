@@ -11,6 +11,9 @@ temp.txt 라는 파일이 있을 때는 아무 에러 없이 아무 출력없이
 
 
 
+
+
+
 2. ls > temp3.txt (처리 순서가 무엇이 먼저인가?)
 
 
@@ -29,6 +32,9 @@ temp.txt
 
 
 
+
+
+
 3. cat < temp.txt < temptt.txt < temp3.txt 다수 stdin (리다이렉션은 언제 처리되는가?)
 
 
@@ -42,6 +48,9 @@ bash: temptt.txt: No such file or directory
 에러를 출력하고 종료한다.
 즉, 명령어 (cat)을 처리하기 전에 리다이렉션부터 처리가 모두 된 상태로 stdin (fd = 0) 를 먼저 준비하고, 이후에 
 cat 을 처리하는 것으로 예상된다.
+
+
+
 
 
 
@@ -68,6 +77,9 @@ temp2.txt  temp.txt
 
 
 
+
+
+
 5. echo "asdfas n enfin" | grep a < temp.txt
 
 
@@ -76,6 +88,9 @@ temp2.txt  temp.txt
 
 사실상 | 은, 앞에 처리된 명령어가 뒤 명령에 대한 stdin 으로 온다는 뜻이므로 가장 마지막에 들어온 temp.txt 을 기준으로
 처리 될 것을 예상 할 수 있다.
+
+
+
 
 
 6. ls > temp.txt -al
@@ -95,6 +110,9 @@ drwxrwxr-x 6 honlee honlee 4096 Mar 21 16:53 ..
 
 
 
+
+
+
 7. > temp.txt ls -al
 
 
@@ -107,6 +125,9 @@ total 8
 drwxrwxr-x 2 honlee honlee 4096 Mar 21 17:18 .
 drwxrwxr-x 6 honlee honlee 4096 Mar 21 16:53 ..
 -rw-rw-r-- 1 honlee honlee    0 Mar 21 17:18 temp.txt
+
+
+
 
 
 
